@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adecco Agency | Jobs in Luxembourg 🇱🇺</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e17;
+    --ink2: #121a2b;
+    --card: #17203350;
+    --card-solid: #161f33;
+    --teal: #3fd8c4;
+    --amber: #f2a65a;
+    --coral: #ff6b7d;
+    --violet: #9d7bff;
+    --sky: #4dc9ff;
+    --lime: #b4e64d;
+    --text: #aeb9cc;
+    --white: #f4f7fb;
+    --whatsapp: #25D366;
+    --stroke: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(10, 14, 23, 0.85);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--stroke);
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    letter-spacing: 0.2px;
+  }
+  .nav-logo .dot { color: var(--teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO — boarding pass motif */
+  header.hero {
+    padding: 90px 20px 70px;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(63,216,196,0.20), transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(242,166,90,0.18), transparent 42%),
+      radial-gradient(circle at 30% 90%, rgba(157,123,255,0.16), transparent 45%),
+      radial-gradient(circle at 92% 85%, rgba(255,107,125,0.14), transparent 45%),
+      var(--ink);
+    display: flex;
+    justify-content: center;
+  }
+
+  .ticket {
+    width: 100%;
+    max-width: 720px;
+    background:
+      linear-gradient(var(--card-solid), var(--card-solid)) padding-box,
+      linear-gradient(120deg, var(--teal), var(--sky), var(--violet), var(--coral), var(--amber)) border-box;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    display: flex;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+    animation: fadeUp 0.8s ease;
+  }
+
+  .ticket::before, .ticket::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: var(--ink);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before { left: -13px; }
+  .ticket::after { right: -13px; }
+
+  .ticket-main {
+    flex: 1;
+    padding: 40px 34px;
+  }
+
+  .ticket-stub {
+    width: 150px;
+    border-left: 2px dashed rgba(255,255,255,0.15);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .ticket-stub .plane { font-size: 1.8rem; }
+  .ticket-stub .code {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--teal);
+    font-size: 0.95rem;
+  }
+  .ticket-stub small { color: var(--text); font-size: 0.72rem; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--amber);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  header.hero h1 {
+    font-size: 2.3rem;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  header.hero h1 span { color: var(--teal); }
+
+  header.hero p {
+    color: var(--text);
+    font-size: 1rem;
+    max-width: 420px;
+    margin-bottom: 26px;
+  }
+
+  .hero-btn {
+    background: linear-gradient(120deg, var(--teal), var(--sky));
+    color: #062621;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(63,216,196,0.35); }
+
+  .stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .stat h2 {
+    font-size: 1.7rem;
+    color: var(--white);
+  }
+  .stat p { color: var(--text); font-size: 0.82rem; }
+
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 20px;
+  }
+
+  .section-title { margin-bottom: 40px; }
+  .section-title .eyebrow { display: block; }
+  .section-title h2 { font-size: 1.9rem; }
+  .section-title p { color: var(--text); margin-top: 8px; }
+
+  .job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .job-card {
+    --accent: var(--teal);
+    background: var(--card-solid);
+    border: 1px solid var(--stroke);
+    border-top: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: cardIn 0.5s ease forwards;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .job-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.3); }
+
+  .job-card .top {
+    padding: 26px 22px 18px;
+    text-align: center;
+    border-bottom: 1px dashed rgba(255,255,255,0.12);
+  }
+  .job-icon {
+    font-size: 1.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .job-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .job-card .route { color: var(--text); font-size: 0.8rem; }
+
+  .job-card .bottom {
+    padding: 16px 22px 22px;
+    text-align: center;
+  }
+
+  .apply-btn {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 9px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .apply-btn:hover { background: var(--accent); color: #062621; }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 26px;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    background: rgba(242, 166, 90, 0.12);
+    color: var(--amber);
+    border: 1px solid rgba(242, 166, 90, 0.35);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 14px;
+  }
+  .how-steps h4 { margin-bottom: 6px; }
+  .how-steps p { color: var(--text); font-size: 0.85rem; }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .testimonial {
+    background: var(--card-solid);
+    border-radius: 14px;
+    padding: 26px 22px;
+    border: 1px solid var(--stroke);
+    border-left: 3px solid var(--teal);
+  }
+  .testimonial p {
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+  .testimonial .who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .testimonial .who span.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(242,166,90,0.15);
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  footer {
+    text-align: center;
+    padding: 36px 20px 28px;
+    border-top: 1px solid var(--stroke);
+    color: var(--text);
+    font-size: 0.82rem;
+  }
+  footer .footer-agency { font-weight: 700; color: var(--white); }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .overlay.active { display: flex; }
+
+  .modal {
+    background: var(--card-solid);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 32px 26px;
+    max-width: 320px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    animation: pop 0.2s ease;
+  }
+  @keyframes pop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+  .modal .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .modal .job-icon-modal { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+  .modal h3 { margin-bottom: 8px; }
+  .modal p { color: var(--text); font-size: 0.88rem; margin-bottom: 20px; }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--whatsapp);
+    color: white;
+    padding: 11px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: transform 0.15s ease;
+  }
+  .whatsapp-btn:hover { transform: scale(1.04); }
+
+  @media (max-width: 640px) {
+    .ticket { flex-direction: column; }
+    .ticket-stub { border-left: none; border-top: 2px dashed rgba(255,255,255,0.15); flex-direction: row; }
+    .ticket::before { top: -13px; left: 50%; transform: translateX(-50%); }
+    .ticket::after { top: auto; bottom: -13px; left: 50%; right: auto; transform: translateX(-50%); }
+    .nav-links { display: none; }
+    header.hero h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Adecco <span class="dot">Agency</span></div>
+  <ul class="nav-links">
+    <li><a href="#jobs">Jobs</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="ticket">
+    <div class="ticket-main">
+      <div class="eyebrow">🇱🇺 Destination: Luxembourg</div>
+      <h1>Your next job starts <span>abroad</span></h1>
+      <p>We connect job seekers with employers in Luxembourg. Pick a role, message our team, and we'll guide you through the process.</p>
+      <button class="hero-btn" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Browse job openings</button>
+      <div class="stats">
+        <div class="stat"><h2>10</h2><p>Job categories</p></div>
+        <div class="stat"><h2>200+</h2><p>People placed</p></div>
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <span class="plane">✈️</span>
+      <span class="code">LUX</span>
+      <small>BOARDING</small>
+    </div>
+  </div>
+</header>
+
+<section id="jobs">
+  <div class="section-title">
+    <span class="eyebrow">Open roles</span>
+    <h2>Available job opportunities</h2>
+    <p>Choose a role below and message us on WhatsApp to apply</p>
+  </div>
+  <div class="job-grid" id="jobGrid"></div>
+</section>
+
+<section id="how">
+  <div class="section-title">
+    <span class="eyebrow">Process</span>
+    <h2>How it works</h2>
+  </div>
+  <div class="how-steps">
+    <div><div class="step-num" style="background: color-mix(in srgb, var(--teal) 16%, transparent); color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, transparent);">1</div><h4>Choose a job</h4><p>Browse available roles in Luxembourg</p></div>
+    <div><div class="step-num" style="background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, transparent);">2</div><h4>Click Apply</h4><p>Select the job you want and hit Apply</p></div>
+    <div><div class="step-num" style="background: color-mix(in srgb, var(--violet) 16%, transparent); color: var(--violet); border-color: color-mix(in srgb, var(--violet) 45%, transparent);">3</div><h4>Chat on WhatsApp</h4><p>Message our team directly to continue</p></div>
+    <div><div class="step-num" style="background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral); border-color: color-mix(in srgb, var(--coral) 45%, transparent);">4</div><h4>Get guided through</h4><p>Our team walks you through next steps</p></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="section-title">
+    <span class="eyebrow">Feedback</span>
+    <h2>Success stories</h2>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial" style="border-left-color: var(--coral);">
+      <p>"Horizon helped me get a caregiver job in Luxembourg within weeks. The process was so smooth!"</p>
+      <div class="who"><span class="avatar" style="background: color-mix(in srgb, var(--coral) 20%, transparent); color: var(--coral);">A</span> Aisha, Caregiver</div>
+    </div>
+    <div class="testimonial" style="border-left-color: var(--sky);">
+      <p>"I applied as a driver and got guided every step of the way. Truly grateful for this team."</p>
+      <div class="who"><span class="avatar" style="background: color-mix(in srgb, var(--sky) 20%, transparent); color: var(--sky);">J</span> James, Driver</div>
+    </div>
+    <div class="testimonial" style="border-left-color: var(--lime);">
+      <p>"Fast response on WhatsApp and honest communication throughout. Highly recommend!"</p>
+      <div class="who"><span class="avatar" style="background: color-mix(in srgb, var(--lime) 20%, transparent); color: var(--lime);">M</span> Mary, Warehouse Worker</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <p><span class="footer-agency">Horizon Recruitment</span> © 2026. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <span class="job-icon-modal" id="modalIcon"></span>
+    <h3 id="modalTitle"></h3>
+    <p>Ready to apply? Continue on WhatsApp to speak with our recruitment team.</p>
+    <a class="whatsapp-btn" id="modalWhatsapp" href="#" target="_blank">💬 Continue on WhatsApp</a>
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "256786584346";
+
+  const jobs = [
+    { title: "Cashiers", icon: "🧾" },
+    { title: "Cleaners", icon: "🧹" },
+    { title: "Security Guards", icon: "🛡️" },
+    { title: "Warehouse Worker", icon: "📦" },
+    { title: "Drivers", icon: "🚚" },
+    { title: "Caregivers", icon: "❤️" },
+    { title: "Supermarket Attendants", icon: "🛒" },
+    { title: "Construction", icon: "🏗️" },
+    { title: "Waiters", icon: "🍽️" },
+    { title: "Others", icon: "💼" }
+  ];
+
+  const accents = ["--teal", "--amber", "--coral", "--violet", "--sky", "--lime"];
+
+  const grid = document.getElementById("jobGrid");
+
+  jobs.forEach((job, i) => {
+    const card = document.createElement("div");
+    card.className = "job-card";
+    card.style.animationDelay = `${i * 0.06}s`;
+    card.style.setProperty("--accent", `var(${accents[i % accents.length]})`);
+    card.innerHTML = `
+      <div class="top">
+        <span class="job-icon">${job.icon}</span>
+        <h3>${job.title}</h3>
+        <div class="route">LUX · Full-time</div>
+      </div>
+      <div class="bottom">
+        <button class="apply-btn" onclick="openModal('${job.title}', '${job.icon}')">Apply</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  function openModal(title, icon) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalIcon").textContent = icon;
+    const message = encodeURIComponent(
+      `Hello Adecco Agency, I am interested in applying for the ${title} position in Luxembourg. Please guide me on the next steps.`
+    );
+    document.getElementById("modalWhatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+    document.getElementById("overlay").classList.add("active");
+  }
+
+  function closeModal() {
+    document.getElementById("overlay").classList.remove("active");
+  }
+
+  document.getElementById("overlay").addEventListener("click", (e) => {
+    if (e.target.id === "overlay") closeModal();
+  });
+</script>
+
+</body>
+</html>
